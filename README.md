@@ -27,3 +27,8 @@ Research prototype for a college project. Not a medical device.
 6. On Vercel: Project Settings > Environment Variables, add the same two values, then redeploy. Update Site URL to your Vercel URL.
 
 Pages: `/login`, `/signup`. Everything else needs a logged-in user (see `middleware.ts`).
+
+## Step 3 part 1: saved results (database)
+1. Supabase > SQL Editor > New query. Paste all of `supabase/schema.sql` and click Run. It is safe to run twice.
+2. Supabase > Table Editor: you should now see `profiles` and `risk_results`, each with RLS enabled.
+3. Run the app, log in, click **Save this result**. The row appears in `risk_results`, and in the History list under the calculator.
