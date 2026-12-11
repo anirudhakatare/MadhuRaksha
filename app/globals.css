@@ -68,3 +68,13 @@ input.txt:focus{border-color:var(--accent);}
 .msg.ok{color:#0F766E;border-color:#5EEAD4;background:rgba(20,184,166,.1);}
 [data-theme="dark"] .msg.err{color:#FCA5A5;} [data-theme="dark"] .msg.ok{color:#5EEAD4;}
 a{color:var(--accent);font-weight:600;}
+
+/* ---------- save + history ---------- */
+.hist{margin-top:16px;}
+.histlist{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.histlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--field);}
+.histlist b{font-size:18px;margin-right:10px;color:var(--text);}
+.hmeta{display:block;font-size:12px;color:var(--muted);margin-top:2px;}
+.histlist li div b + .hmeta{display:inline;}
+.hdel{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:6px 10px;font:600 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer;}
+.hdel:hover{color:#B91C1C;border-color:#FCA5A5;}

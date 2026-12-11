@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import SaveAndHistory from "@/components/SaveAndHistory";
 import LogoutButton from "@/components/LogoutButton";
 import { compute, simulate, bmiOf, Inputs } from "@/lib/model";
 
@@ -117,6 +118,7 @@ export default function Calculator() {
             </div>
             <div className="simres" dangerouslySetInnerHTML={{ __html: simulate(inputs, res.p, res.pct, res.ped, simG, simB) }} />
           </div>
+          <SaveAndHistory inputs={inputs} pct={res.pct} bmi={bmi} />
         </section>
       </div>
 
