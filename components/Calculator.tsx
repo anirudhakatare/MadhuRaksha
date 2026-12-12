@@ -124,7 +124,7 @@ export default function Calculator() {
         </section>
       </div>
 
-      <footer><b>Please read.</b> MadhuRaksha is a research prototype for a college project, not a medical device, and it cannot diagnose diabetes. Only a doctor can, using blood tests. The score comes from a small logistic model trained on the Pima Indians dataset (768 women aged 21 and above), so it may not fit every person or group in India. Glucose is the 2-hour test used in that dataset, and family history is turned into the dataset&apos;s pedigree score by an approximation. The score shows how similar people in that data fared today. It is not a 10-year forecast. Everything runs in your browser and nothing you enter is sent anywhere.</footer>
+      <footer><b>Please read.</b> MadhuRaksha is a research prototype for a college project, not a medical device, and it cannot diagnose diabetes. Only a doctor can, using blood tests. The score comes from a small logistic model trained on the Pima Indians dataset (768 women aged 21 and above), so it may not fit every person or group in India. Glucose is the 2-hour test used in that dataset, and family history is turned into the dataset&apos;s pedigree score by an approximation. The score shows how similar people in that data fared today. It is not a 10-year forecast. The calculation runs in your browser. If you log in and choose to save a result or upload a report, it is stored in your private account. See the <Link href="/privacy">privacy note</Link>.</footer>
     </div>
   );
 }

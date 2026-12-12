@@ -85,3 +85,8 @@ a{color:var(--accent);font-weight:600;}
 .filebtn[aria-disabled="true"]{opacity:.6;pointer-events:none;}
 .fname{display:block;font-size:14px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw;}
 .hbtns{display:flex;gap:6px;flex-shrink:0;}
+
+/* ---------- privacy page ---------- */
+.prose p,.prose li{font-size:14px;line-height:1.7;color:var(--muted);}
+.prose ul{padding-left:20px;margin:6px 0 10px;}
+.prose h2:not(.sec){font-size:16px;margin:22px 0 6px;color:var(--text);}
