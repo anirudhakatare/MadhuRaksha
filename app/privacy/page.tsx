@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = { title: "Privacy - MadhuRaksha" };
 
 // Edit this before inviting real users.
-const CONTACT_EMAIL = "your-email@example.com";
+const CONTACT_EMAIL = "anirudhakatare940@gmail.com";
 const UPDATED = "December 2026";
 
 export default function Privacy() {
