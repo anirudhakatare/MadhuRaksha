@@ -32,3 +32,9 @@ Pages: `/login`, `/signup`. Everything else needs a logged-in user (see `middlew
 1. Supabase > SQL Editor > New query. Paste all of `supabase/schema.sql` and click Run. It is safe to run twice.
 2. Supabase > Table Editor: you should now see `profiles` and `risk_results`, each with RLS enabled.
 3. Run the app, log in, click **Save this result**. The row appears in `risk_results`, and in the History list under the calculator.
+
+## Step 3 part 2: private document uploads
+1. Supabase > SQL Editor > New query: paste all of `supabase/documents.sql` and Run (safe to run twice).
+2. Supabase > Storage: a private bucket named `reports` should now exist.
+3. In the app, open **My documents**, upload a PDF or image, then Open and Delete it.
+Files are stored at `<user id>/<random id>.<ext>`; storage rules only let a user touch their own folder.

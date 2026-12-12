@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import SaveAndHistory from "@/components/SaveAndHistory";
 import LogoutButton from "@/components/LogoutButton";
 import { compute, simulate, bmiOf, Inputs } from "@/lib/model";
@@ -68,6 +69,7 @@ export default function Calculator() {
         <div className="hr">
           <span className="pill"><span className="dot" style={{ background: "#FF9933" }} /><span className="dot" style={{ background: "#fff", border: "1px solid #CBD5E1" }} /><span className="dot" style={{ background: "#138808" }} />&nbsp;Made for India</span>
           <button className="switch" type="button" role="switch" aria-checked={dark} onClick={toggleTheme}><span className="sw" />Dark mode</button>
+          <Link href="/documents" className="switch navlink">My documents</Link>
           <LogoutButton />
         </div>
       </header>
