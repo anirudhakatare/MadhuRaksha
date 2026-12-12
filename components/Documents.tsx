@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import ReadValues from "@/components/ReadValues";
 import { createClient, supabaseReady } from "@/lib/supabase/client";
 
 type Doc = { id: string; file_name: string; storage_path: string; mime_type: string | null; size_bytes: number | null; status: string; created_at: string };
@@ -12,6 +13,7 @@ export default function Documents() {
   const supabase = useMemo(() => (supabaseReady ? createClient() : null), []);
   const [docs, setDocs] = useState<Doc[]>([]);
   const [busy, setBusy] = useState(false);
+  const [reading, setReading] = useState<Doc | null>(null);
   const [msg, setMsg] = useState<{ t: "ok" | "err"; s: string } | null>(null);
 
   const load = useCallback(async () => {
@@ -78,6 +80,8 @@ export default function Documents() {
       <label htmlFor="file" className="btn filebtn" aria-disabled={busy}>{busy ? "Uploading..." : "Choose a file to upload"}</label>
       {msg && <p className={"msg " + msg.t} role="status" style={{ marginTop: 10 }}>{msg.s}</p>}
 
+      {reading && <div style={{ marginTop: 14 }}><ReadValues key={reading.id} doc={reading} supabase={supabase!} onClose={() => setReading(null)} onSaved={() => { setReading(null); setMsg({ t: "ok", s: "Result saved. See it under Save and history on the calculator page." }); load(); }} /></div>}
+
       {docs.length > 0 ? <ul className="histlist">
         {docs.map(d => (
           <li key={d.id}>
@@ -86,6 +90,7 @@ export default function Documents() {
               <span className="hmeta">{kb(d.size_bytes)} · {new Date(d.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} · {d.status}</span>
             </div>
             <div className="hbtns">
+              <button type="button" className="hdel" onClick={() => setReading(d)}>Read values</button>
               <button type="button" className="hdel" onClick={() => open(d)}>Open</button>
               <button type="button" className="hdel" onClick={() => remove(d)} aria-label={"Delete " + d.file_name}>Delete</button>
             </div>

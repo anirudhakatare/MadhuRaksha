@@ -1,13 +1,13 @@
 // Pure model + advice logic, ported unchanged from index.html
 export const M = {"features":["Glucose","BMI","Age","DiabetesPedigreeFunction"],"mean":[121.65625,32.45520833333333,33.240885416666664,0.47187630208333325],"scale":[30.418462775166116,6.870699333517456,11.752572645994181,0.3311128160286291],"coef":[1.0598970726698276,0.6024469260962064,0.3423683700510713,0.2630934132926096],"intercept":-0.8392241517104905,"cutoff":0.23801037333279115,"n_train":768,"cv_auc":0.833};
-function risk(glucose, bmi, age, pedigree){
+export function risk(glucose, bmi, age, pedigree){
   const x = [glucose, bmi, age, pedigree];
   let z = M.intercept;
   for (let i = 0; i < x.length; i++) z += M.coef[i] * (x[i] - M.mean[i]) / M.scale[i];
   return 1 / (1 + Math.exp(-z));
 }
 
-const FAMILY = {"None":0.25,"One parent":0.50,"Sibling":0.60,"Both parents":0.90};   // approximate pedigree scores
+export const FAMILY = {"None":0.25,"One parent":0.50,"Sibling":0.60,"Both parents":0.90};   // approximate pedigree scores
 
 const REF = {glucose:100, bmi:22, ped:0.25};                                          // healthy reference values for comparison
 
