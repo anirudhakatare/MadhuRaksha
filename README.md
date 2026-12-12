@@ -38,3 +38,9 @@ Pages: `/login`, `/signup`. Everything else needs a logged-in user (see `middlew
 2. Supabase > Storage: a private bucket named `reports` should now exist.
 3. In the app, open **My documents**, upload a PDF or image, then Open and Delete it.
 Files are stored at `<user id>/<random id>.<ext>`; storage rules only let a user touch their own folder.
+
+## Step 4a: read values from a document
+1. `npm install` (new packages: pdfjs-dist, tesseract.js).
+2. Supabase > SQL Editor: run `supabase/step4.sql`.
+3. My documents > **Read values** on a file. Check the numbers, then **Save this result**.
+Text is read inside the browser (PDF text directly, scans and photos with OCR). Values are always confirmed by the user.
