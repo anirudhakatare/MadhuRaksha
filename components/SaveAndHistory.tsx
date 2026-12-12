@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient, supabaseReady } from "@/lib/supabase/client";
+import TrendChart from "@/components/TrendChart";
 import type { Inputs } from "@/lib/model";
 
 type Row = { id: string; created_at: string; risk_pct: number; inputs: Inputs & { bmi?: number } };
@@ -44,6 +45,8 @@ export default function SaveAndHistory({ inputs, pct, bmi }: { inputs: Inputs; p
       <p className="note" style={{ marginTop: 0 }}>Save today&apos;s result to your account to see how it changes over time. Only you can see your saved results.</p>
       <button className="btn" type="button" onClick={save} disabled={busy}>{busy ? "Saving..." : `Save this result (${pct}%)`}</button>
       {msg && <p className={"msg " + msg.t} role="status" style={{ marginTop: 10 }}>{msg.s}</p>}
+
+      <TrendChart rows={rows} />
 
       {rows.length > 0 && <ul className="histlist">
         {rows.map(r => (

@@ -44,3 +44,8 @@ Files are stored at `<user id>/<random id>.<ext>`; storage rules only let a user
 2. Supabase > SQL Editor: run `supabase/step4.sql`.
 3. My documents > **Read values** on a file. Check the numbers, then **Save this result**.
 Text is read inside the browser (PDF text directly, scans and photos with OCR). Values are always confirmed by the user.
+
+## Step 5a: trend chart + install banner
+- Save two or more results: a line chart of your risk over time appears under **Save and history**.
+- On a phone browser, an **Install MadhuRaksha** banner appears (Android: Install button; iPhone: Share, then Add to Home Screen). "Not now" hides it for good on that device.
+No new packages and no new SQL.

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import InstallBanner from "@/components/InstallBanner";
 import SaveAndHistory from "@/components/SaveAndHistory";
 import LogoutButton from "@/components/LogoutButton";
 import { compute, simulate, bmiOf, Inputs } from "@/lib/model";
@@ -73,6 +74,8 @@ export default function Calculator() {
           <LogoutButton />
         </div>
       </header>
+
+      <InstallBanner />
 
       <div className="layout">
         <section className="card" aria-label="Your health details">
