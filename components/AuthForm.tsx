@@ -57,7 +57,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <input className="txt" id="pw" type="password" autoComplete={signup ? "new-password" : "current-password"} required minLength={signup ? 8 : undefined} value={password} onChange={e => setPassword(e.target.value)} /></div>
 
         {signup && <label className="consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} />
-          <span>I understand my health details and uploaded reports will be stored securely in my account, visible only to me. This is a research prototype, not medical advice.</span></label>}
+          <span>I have read the <Link href="/privacy" target="_blank">privacy note</Link> and understand my health details and uploaded reports will be stored in my account. This is a research prototype, not medical advice.</span></label>}
 
         {msg && <p className={"msg " + msg.t} role="alert">{msg.s}</p>}
         <button className="btn" type="submit" disabled={busy}>{busy ? "Please wait..." : signup ? "Sign up" : "Log in"}</button>
