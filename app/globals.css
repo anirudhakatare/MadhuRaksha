@@ -78,3 +78,10 @@ a{color:var(--accent);font-weight:600;}
 .histlist li div b + .hmeta{display:inline;}
 .hdel{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:6px 10px;font:600 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer;}
 .hdel:hover{color:#B91C1C;border-color:#FCA5A5;}
+
+/* ---------- documents ---------- */
+.navlink{text-decoration:none;color:var(--text);}
+.filebtn{display:block;text-align:center;cursor:pointer;box-sizing:border-box;}
+.filebtn[aria-disabled="true"]{opacity:.6;pointer-events:none;}
+.fname{display:block;font-size:14px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw;}
+.hbtns{display:flex;gap:6px;flex-shrink:0;}
