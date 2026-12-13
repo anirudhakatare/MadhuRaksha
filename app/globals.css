@@ -104,3 +104,6 @@ header{flex-wrap:wrap;row-gap:12px;}
 .hr{flex-wrap:wrap;row-gap:8px;}
 .installbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--field);}
 .installbar b{display:block;font-size:14px;color:var(--text);}
+
+/* ---------- account ---------- */
+.btn.danger{background:#B91C1C;margin-top:12px;}
