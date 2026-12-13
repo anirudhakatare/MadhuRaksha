@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { extractValues, type Extracted } from "@/lib/extract";
 import { readText } from "@/lib/readFile";
 import { FAMILY, risk } from "@/lib/model";
+import { chunkText } from "@/lib/chunk";
 
 type Doc = { id: string; file_name: string; storage_path: string; mime_type: string | null };
 const num = (s: string) => (s.trim() === "" ? NaN : parseFloat(s));
@@ -19,6 +20,8 @@ export default function ReadValues({ doc, supabase, onClose, onSaved }: {
   const [age, setAge] = useState(""); const [glucose, setGlucose] = useState(""); const [bmi, setBmi] = useState("");
   const [family, setFamily] = useState("None");
   const [saving, setSaving] = useState(false);
+  const [idxBusy, setIdxBusy] = useState(false);
+  const [idxMsg, setIdxMsg] = useState("");
 
   useEffect(() => {
     let alive = true;
@@ -46,6 +49,22 @@ export default function ReadValues({ doc, supabase, onClose, onSaved }: {
   const a = num(age), g = num(glucose), b = num(bmi);
   const valid = a >= 18 && a <= 100 && g >= 40 && g <= 400 && b >= 12 && b <= 60;
   const pct = useMemo(() => (valid ? Math.round(risk(g, b, a, FAMILY[family]) * 100) : null), [valid, a, g, b, family]);
+
+
+  async function makeSearchable() {
+    setIdxBusy(true); setIdxMsg("");
+    const parts = chunkText(text);
+    if (parts.length === 0) { setIdxBusy(false); return setIdxMsg("No text was found in this file, so there is nothing to search."); }
+    const del = await supabase.from("document_chunks").delete().eq("document_id", doc.id);   // replace older passages
+    if (del.error) { setIdxBusy(false); return setIdxMsg("Could not prepare search: " + del.error.message); }
+    for (let i = 0; i < parts.length; i += 50) {
+      const rows = parts.slice(i, i + 50).map((content, j) => ({ document_id: doc.id, chunk_index: i + j, content }));
+      const r = await supabase.from("document_chunks").insert(rows);
+      if (r.error) { setIdxBusy(false); return setIdxMsg("Could not save the text: " + r.error.message); }
+    }
+    setIdxBusy(false);
+    setIdxMsg(`Done. ${parts.length} passage${parts.length === 1 ? "" : "s"} can now be searched.`);
+  }
 
   async function save() {
     if (pct == null) return;
@@ -92,6 +111,11 @@ export default function ReadValues({ doc, supabase, onClose, onSaved }: {
           <button className="btn" type="button" style={{ marginTop: 0 }} onClick={save} disabled={pct == null || saving}>{saving ? "Saving..." : "Save this result"}</button>
           <button className="hdel" type="button" onClick={onClose}>Close</button>
         </div>
+        {text && <div style={{ marginTop: 14 }}>
+          <p className="note" style={{ marginTop: 0 }}>Want to search this report later? <b>Make searchable</b> stores the text read from it in your private account. You can remove it by deleting the document.</p>
+          <button className="hdel" type="button" onClick={makeSearchable} disabled={idxBusy}>{idxBusy ? "Saving text..." : "Make searchable"}</button>
+          {idxMsg && <p className="note" role="status">{idxMsg}</p>}
+        </div>}
         {text && <details style={{ marginTop: 12 }}><summary className="note">Text found in the file</summary><pre className="rvtext">{text.slice(0, 3000)}</pre></details>}
       </>}
       {working && <button className="hdel" type="button" style={{ marginTop: 10 }} onClick={onClose}>Cancel</button>}

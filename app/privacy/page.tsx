@@ -20,6 +20,7 @@ export default function Privacy() {
           <li>Your name, email address and a scrambled (hashed) version of your password.</li>
           <li>Results you choose to save: the numbers you entered (such as age, height, weight, glucose, blood pressure) and the risk percentage shown.</li>
           <li>Reports you choose to upload (PDF or image files) and basic details about them, such as file name, size and upload time.</li>
+          <li>If you click Make searchable on a report, the text read from it is stored too, so you can search it later. Deleting the document removes that text.</li>
         </ul>
         <p>Using the calculator alone does not need an account. The score is calculated inside your own browser. Nothing is saved unless you click Save or upload a file.</p>
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Documents from "@/components/Documents";
+import SearchReports from "@/components/SearchReports";
 import LogoutButton from "@/components/LogoutButton";
 
 export const metadata = { title: "My documents - MadhuRaksha" };
@@ -19,6 +20,7 @@ export default function DocumentsPage() {
       </header>
       <section className="card" style={{ maxWidth: 720 }}>
         <Documents />
+        <SearchReports />
       </section>
     </div>
   );

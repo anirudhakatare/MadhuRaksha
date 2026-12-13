@@ -16,14 +16,15 @@ export default function AccountPanel() {
 
   async function download() {
     setMsg(null);
-    const [p, r, d] = await Promise.all([
+    const [p, r, d, c] = await Promise.all([
       supabase!.from("profiles").select("full_name, created_at"),
       supabase!.from("risk_results").select("created_at, risk_pct, inputs").order("created_at"),
       supabase!.from("documents").select("file_name, mime_type, size_bytes, status, extracted, created_at").order("created_at"),
+      supabase!.from("document_chunks").select("document_id, chunk_index, content").order("document_id").order("chunk_index"),
     ]);
-    const err = p.error || r.error || d.error;
+    const err = p.error || r.error || d.error || c.error;
     if (err) return setMsg({ t: "err", s: "Could not collect your data: " + err.message });
-    const copy = { exported_at: new Date().toISOString(), email, profile: p.data?.[0] ?? null, saved_results: r.data, documents: d.data,
+    const copy = { exported_at: new Date().toISOString(), email, profile: p.data?.[0] ?? null, saved_results: r.data, documents: d.data, searchable_text: c.data,
       note: "Uploaded files themselves are not inside this file. Open or download them from My documents." };
     const url = URL.createObjectURL(new Blob([JSON.stringify(copy, null, 2)], { type: "application/json" }));
     const a = document.createElement("a");

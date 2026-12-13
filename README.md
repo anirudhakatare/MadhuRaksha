@@ -54,3 +54,9 @@ No new packages and no new SQL.
 1. Edit `lib/site.ts` and set `CONTACT_EMAIL`.
 2. Supabase > Project Settings > API Keys: copy the **secret** key (service_role). Put it in `.env.local` as `SUPABASE_SERVICE_ROLE_KEY=...` and in Vercel > Environment Variables (same name, NOT public). Never commit it.
 3. Open **/account**: Download my data, or type DELETE to remove the account, its results and files.
+
+## Step 6a: search your reports
+1. Supabase > SQL Editor: run `supabase/step6.sql` (after documents.sql and step4.sql).
+2. My documents > **Read values** > **Make searchable** stores the report's text as short passages in your account.
+3. Use **Search your reports** on the same page. Matching is by words (word forms match, so "test" finds "tests").
+Meaning-based (embedding) search is the planned next step; the table can get an embedding column later.
