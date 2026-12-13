@@ -107,3 +107,7 @@ header{flex-wrap:wrap;row-gap:12px;}
 
 /* ---------- account ---------- */
 .btn.danger{background:#B91C1C;margin-top:12px;}
+
+/* ---------- search ---------- */
+.hit{font-size:13px;line-height:1.6;color:var(--text);white-space:pre-wrap;word-break:break-word;}
+.hit mark{background:rgba(20,184,166,.28);color:inherit;border-radius:4px;padding:0 2px;}
