@@ -1,9 +1,8 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata = { title: "Privacy - MadhuRaksha" };
 
-// Edit this before inviting real users.
-const CONTACT_EMAIL = "anirudhakatare940@gmail.com";
 const UPDATED = "December 2026";
 
 export default function Privacy() {
@@ -34,7 +33,7 @@ export default function Privacy() {
         <h2>Keeping and deleting your data</h2>
         <ul>
           <li>Your data stays until you delete it. You can delete any saved result and any uploaded file yourself inside the app.</li>
-          <li>To delete your whole account and everything linked to it, email {CONTACT_EMAIL}.</li>
+          <li>You can download a copy of your data, or delete your whole account and everything linked to it, on the <Link href="/account">Account page</Link>. You can also email {CONTACT_EMAIL}.</li>
         </ul>
 
         <h2>Your choices</h2>

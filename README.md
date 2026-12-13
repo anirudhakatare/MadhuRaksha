@@ -49,3 +49,8 @@ Text is read inside the browser (PDF text directly, scans and photos with OCR). 
 - Save two or more results: a line chart of your risk over time appears under **Save and history**.
 - On a phone browser, an **Install MadhuRaksha** banner appears (Android: Install button; iPhone: Share, then Add to Home Screen). "Not now" hides it for good on that device.
 No new packages and no new SQL.
+
+## Step 5b: Account page (download and delete data)
+1. Edit `lib/site.ts` and set `CONTACT_EMAIL`.
+2. Supabase > Project Settings > API Keys: copy the **secret** key (service_role). Put it in `.env.local` as `SUPABASE_SERVICE_ROLE_KEY=...` and in Vercel > Environment Variables (same name, NOT public). Never commit it.
+3. Open **/account**: Download my data, or type DELETE to remove the account, its results and files.
