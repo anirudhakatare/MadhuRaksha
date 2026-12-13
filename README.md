@@ -1,62 +1,58 @@
-# MadhuRaksha (Next.js PWA)
+# MadhuRaksha
 
-Step 1 of the app: the original calculator ported to Next.js, installable on phones.
+Diabetes risk awareness app (research prototype for a college project, not a medical device).
+Next.js 15 + React 19 + TypeScript, Supabase (login, database, private file storage), hosted on Vercel, installable on phones (PWA).
 
-## Run
-    npm install
-    npm run dev        # http://localhost:3000
-    npm run build && npm start   # production mode (enables the service worker)
+## What it does
+- Risk calculator (logistic regression, runs in the browser)
+- Sign up / log in, protected pages
+- Save results, history list, trend chart
+- Upload reports (PDF or image) to a private bucket, open and delete them
+- Read values (age, glucose, BMI) from a report in the browser, confirm them, score them
+- Make a report searchable and search inside your reports (keyword search)
+- Account page: download all your data, delete your account
+- Privacy note, install banner for phones
 
-## Deploy
-Push to GitHub, import the repo in Vercel, Framework Preset: Next.js. No settings needed.
+## First-time setup
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill in all three values (Supabase > Project Settings > API Keys):
+   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (publishable key)
+   - `SUPABASE_SERVICE_ROLE_KEY` (secret key, server only, used by "Delete my account")
+3. Supabase > SQL Editor > New query: paste all of `supabase/all.sql` and Run. Safe to run again.
+4. Supabase > Authentication > URL Configuration: Site URL = your main address; add `http://localhost:3000/**` and `https://YOUR-APP.vercel.app/**` to Redirect URLs.
+5. Edit `lib/site.ts`: set `CONTACT_EMAIL`.
+6. `npm run dev` and open http://localhost:3000
+
+## Vercel
+Framework Preset **Next.js**. Environment Variables: the two `NEXT_PUBLIC_` values and `SUPABASE_SERVICE_ROLE_KEY` (never public). Production branch: `main`.
+
+## Something not working?
+Open **/status** (link on the Account page). It tests the keys, login, every table, the search function, file storage and the server key, and says what to fix.
+
+## Test checklist
+1. Sign up, log in, log out.
+2. Move sliders, Save this result twice: history and trend chart appear.
+3. My documents: upload a file, Open, Delete.
+4. Read values on a text PDF, fix numbers, Save this result.
+5. Make searchable, then search a word from the report.
+6. Account: Download my data. With a throwaway account only: Delete my account.
+
+## Before inviting real users
+- Turn **Confirm email** ON (Supabase > Authentication > Sign In / Providers > Email).
+- Set `CONTACT_EMAIL`; have someone knowledgeable review `app/privacy/page.tsx` against Indian data-protection rules.
+- Never commit `.env.local`. Never expose the secret key. Rotate it if it leaks.
+- Run `npm audit` now and then; avoid `npm audit fix --force`.
 
 ## Structure
-- `lib/model.ts` model, risk and advice logic (same as before)
-- `components/Calculator.tsx` the UI
-- `public/manifest.webmanifest`, `public/sw.js`, `public/icons/` PWA install support
-- `training/` retrain script. After retraining, paste the new numbers into `M` in `lib/model.ts`
+- `app/` pages and routes (`login`, `signup`, `documents`, `account`, `privacy`, `api/account/delete`, `auth/callback`)
+- `components/` screens and widgets
+- `lib/model.ts` risk model and advice; `lib/extract.ts` finds values in report text; `lib/chunk.ts` splits text for search; `lib/readFile.ts` PDF and OCR reading
+- `middleware.ts` sends logged-out visitors to /login
+- `supabase/all.sql` database setup (tables, row-level security, storage rules, search function)
+- `training/` Python script and data used to build the model. After retraining, paste the new numbers into `M` in `lib/model.ts`
 
-Research prototype for a college project. Not a medical device.
+## Security design in one paragraph
+Every table has Row Level Security, so a user can only read or change rows where `user_id` equals their own id. Files live in `reports/<user id>/` and storage rules enforce the same. The browser only holds the publishable key. Only the account-deletion route uses the secret key, on the server, after checking the login cookie and the request origin.
 
-## Step 2: Login and sign-up (Supabase)
-1. Create a free project at supabase.com (Dashboard > New project).
-2. Project Settings > API: copy the **Project URL** and the **anon public** key.
-3. Copy `.env.example` to `.env.local` and paste both values. Never use the `service_role` key in this app.
-4. Supabase > Authentication > URL Configuration: set **Site URL** to `http://localhost:3000` for now, and add `http://localhost:3000/**` and your Vercel URL with `/**` under **Redirect URLs**.
-5. `npm run dev`, open the site, sign up, confirm the email, log in.
-6. On Vercel: Project Settings > Environment Variables, add the same two values, then redeploy. Update Site URL to your Vercel URL.
-
-Pages: `/login`, `/signup`. Everything else needs a logged-in user (see `middleware.ts`).
-
-## Step 3 part 1: saved results (database)
-1. Supabase > SQL Editor > New query. Paste all of `supabase/schema.sql` and click Run. It is safe to run twice.
-2. Supabase > Table Editor: you should now see `profiles` and `risk_results`, each with RLS enabled.
-3. Run the app, log in, click **Save this result**. The row appears in `risk_results`, and in the History list under the calculator.
-
-## Step 3 part 2: private document uploads
-1. Supabase > SQL Editor > New query: paste all of `supabase/documents.sql` and Run (safe to run twice).
-2. Supabase > Storage: a private bucket named `reports` should now exist.
-3. In the app, open **My documents**, upload a PDF or image, then Open and Delete it.
-Files are stored at `<user id>/<random id>.<ext>`; storage rules only let a user touch their own folder.
-
-## Step 4a: read values from a document
-1. `npm install` (new packages: pdfjs-dist, tesseract.js).
-2. Supabase > SQL Editor: run `supabase/step4.sql`.
-3. My documents > **Read values** on a file. Check the numbers, then **Save this result**.
-Text is read inside the browser (PDF text directly, scans and photos with OCR). Values are always confirmed by the user.
-
-## Step 5a: trend chart + install banner
-- Save two or more results: a line chart of your risk over time appears under **Save and history**.
-- On a phone browser, an **Install MadhuRaksha** banner appears (Android: Install button; iPhone: Share, then Add to Home Screen). "Not now" hides it for good on that device.
-No new packages and no new SQL.
-
-## Step 5b: Account page (download and delete data)
-1. Edit `lib/site.ts` and set `CONTACT_EMAIL`.
-2. Supabase > Project Settings > API Keys: copy the **secret** key (service_role). Put it in `.env.local` as `SUPABASE_SERVICE_ROLE_KEY=...` and in Vercel > Environment Variables (same name, NOT public). Never commit it.
-3. Open **/account**: Download my data, or type DELETE to remove the account, its results and files.
-
-## Step 6a: search your reports
-1. Supabase > SQL Editor: run `supabase/step6.sql` (after documents.sql and step4.sql).
-2. My documents > **Read values** > **Make searchable** stores the report's text as short passages in your account.
-3. Use **Search your reports** on the same page. Matching is by words (word forms match, so "test" finds "tests").
-Meaning-based (embedding) search is the planned next step; the table can get an embedding column later.
+## Next ideas
+Meaning-based search with embeddings (pgvector), a Python service for better OCR, notifications to log glucose, Play Store wrapper (Capacitor).
