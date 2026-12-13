@@ -20,7 +20,7 @@ export default function AccountPage() {
       </header>
       <section className="card" style={{ maxWidth: 560 }}>
         <AccountPanel />
-        <p className="note" style={{ marginTop: 22 }}><Link href="/privacy">Privacy note</Link></p>
+        <p className="note" style={{ marginTop: 22 }}><Link href="/privacy">Privacy note</Link> · <Link href="/status">Setup check</Link></p>
       </section>
     </div>
   );
